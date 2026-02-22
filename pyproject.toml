@@ -1,0 +1,44 @@
+[project]
+name = "shared-state"
+version = "0.1.0"
+description = "A2A Orchestrator with shared chat history."
+requires-python = ">=3.13"
+dependencies = [
+    "a2a-sdk",
+    "fastapi",
+    "httpx",
+    "langchain",
+    "langchain-core",
+    "langchain-openai",
+    "python-dotenv",
+    "typer",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = [
+    "ruff",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "F",     # pyflakes (unused imports/vars, redefined, etc.)
+    "E",     # pycodestyle errors
+    "W",     # pycodestyle warnings
+    "I",     # isort
+    "UP",    # pyupgrade
+    "B",     # flake8-bugbear
+    "SIM",   # flake8-simplify
+    "T20",   # flake8-print (print statements)
+    "RUF",   # ruff-specific rules
+]
+ignore = [
+    "T201",  # allow print() in client.py
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["history_client", "shared_history_ext"]
